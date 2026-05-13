@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T.S. Subhakharini | Physiotherapist Portfolio</title>
+
+    <!-- External Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --bg-warm: #fdfbf7;
+            --accent-primary: #5b8a8f;
+            --teal-deep: #134e4a;
+            --text-main: #1f2937;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-warm);
+            color: var(--text-main);
+            scroll-behavior: smooth;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin: auto;
+            height: 350px;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .nav-link.active {
+            border-bottom: 2px solid var(--accent-primary);
+            color: var(--teal-deep);
+        }
+
+        .interest-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .interest-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border-color: var(--accent-primary);
+        }
+
+        #resume-capture-area {
+            background-color: var(--bg-warm);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #5b8a8f;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen">
+
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
+            <div class="flex flex-col">
+                <span class="font-bold text-xl tracking-tighter text-teal-900">T.S. SUBHAKHARINI</span>
+                <span class="text-[10px] uppercase tracking-widest text-teal-600 font-bold">Physiotherapist (BPT)</span>
+            </div>
+
+            <div class="hidden lg:flex space-x-8 text-sm font-semibold text-gray-500">
+                <a href="#profile" class="nav-link hover:text-teal-700 transition py-2">Profile</a>
+                <a href="#expertise" class="nav-link hover:text-teal-700 transition py-2">Expertise</a>
+                <a href="#experience" class="nav-link hover:text-teal-700 transition py-2">Clinical</a>
+                <a href="#education" class="nav-link hover:text-teal-700 transition py-2">Background</a>
+            </div>
+
+            <div class="flex items-center space-x-3">
+                <button onclick="downloadAsImage()"
+                    class="hidden md:flex items-center space-x-2 bg-slate-100 text-slate-700 px-4 py-2 rounded-full text-xs font-bold hover:bg-slate-200 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.587-1.587a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z">
+                        </path>
+                    </svg>
+                    <span>IMAGE RECAP</span>
+                </button>
+                <button onclick="downloadATS()"
+                    class="flex items-center space-x-2 bg-teal-900 text-white px-4 py-2 rounded-full text-xs font-bold hover:bg-black shadow-lg shadow-teal-900/20 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+                        </path>
+                    </svg>
+                    <span>ATS RESUME</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="resume-capture-area">
+        <main class="max-w-6xl mx-auto px-4 py-12 md:py-20 space-y-32">
+
+            <section id="profile" class="fade-in">
+                <div class="max-w-4xl mx-auto text-center space-y-8">
+                    <div
+                        class="inline-block bg-teal-100 text-teal-800 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-4">
+                        Clinical Excellence
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-extrabold text-gray-900 leading-[1.1] tracking-tight">
+                        Restoring movement, <br /><span class="text-teal-700">empowering lives.</span>
+                    </h1>
+                    <p class="text-xl text-gray-600 leading-relaxed max-w-2xl mx-auto">
+                        Dedicated Physiotherapist with a clinical focus on evidence-based assessment and personalized
+                        recovery pathways. Specializing in Orthopaedic, Neurological, and intensive care management.
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-6 pt-6">
+                        <div class="flex flex-col items-center">
+                            <span class="text-2xl font-bold text-gray-900">5+</span>
+                            <span
+                                class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Institutions</span>
+                        </div>
+                        <div class="w-px h-10 bg-gray-200"></div>
+                        <div class="flex flex-col items-center">
+                            <span class="text-2xl font-bold text-gray-900">Research</span>
+                            <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Women's
+                                Health</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="expertise" class="space-y-16">
+                <div class="grid md:grid-cols-2 gap-16 items-start">
+                    <div class="bg-white p-10 rounded-[2.5rem] shadow-sm border border-gray-100">
+                        <h3 class="text-2xl font-bold mb-2">Clinical Proficiencies</h3>
+                        <p class="text-gray-500 text-sm mb-8">Radar analysis of core therapeutic competencies.</p>
+                        <div class="chart-container">
+                            <canvas id="skillsChart"></canvas>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 mt-8">
+                            <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                                <h5 class="font-bold text-xs uppercase text-teal-700 mb-1">Manual Therapy</h5>
+                                <p class="text-xs text-gray-500">Mobilization & Soft Tissue</p>
+                            </div>
+                            <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                                <h5 class="font-bold text-xs uppercase text-teal-700 mb-1">Gait Training</h5>
+                                <p class="text-xs text-gray-500">Mobility Assessment</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-8">
+                        <div>
+                            <h3 class="text-3xl font-extrabold text-gray-900 mb-4">Areas of Interest</h3>
+                            <p class="text-gray-600 mb-8">Specialized domains of focus and clinical inquiry.</p>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="interestsContainer">
+                            <!-- Cards injected by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="experience" class="bg-teal-50/30 border border-teal-100/50 rounded-[3.5rem] p-8 md:p-20">
+                <div class="max-w-4xl mx-auto space-y-16">
+                    <div class="text-center">
+                        <h3 class="text-4xl font-extrabold text-gray-900">Clinical Internships</h3>
+                        <p class="text-teal-700 font-medium mt-3 uppercase tracking-widest text-xs">A comprehensive
+                            journey through Bangalore's top medical centers</p>
+                    </div>
+
+                    <div
+                        class="relative space-y-12 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-teal-200">
+
+                        <!-- Sagar Hospital -->
+                        <div
+                            class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                            <div
+                                class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-teal-600 text-white shadow-xl shadow-teal-600/20 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
+                                <span class="text-xs font-bold">01</span>
+                            </div>
+                            <div
+                                class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-8 rounded-3xl bg-white shadow-sm hover:shadow-md transition border border-teal-50">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h4 class="font-extrabold text-gray-900">Sagar Hospital</h4>
+                                    <span
+                                        class="px-3 py-1 bg-teal-50 text-teal-700 text-[10px] font-bold rounded-full">OCT
+                                        - NOV</span>
+                                </div>
+                                <p class="text-sm text-gray-600 leading-relaxed">Multi-specialty inpatient and
+                                    outpatient care exposure. Focused on acute post-operative recovery and
+                                    musculoskeletal assessment.</p>
+                            </div>
+                        </div>
+
+                        <!-- NIMHANS -->
+                        <div
+                            class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                            <div
+                                class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-teal-600 text-white shadow-xl shadow-teal-600/20 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
+                                <span class="text-xs font-bold">02</span>
+                            </div>
+                            <div
+                                class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-8 rounded-3xl bg-white shadow-sm hover:shadow-md transition border border-teal-50">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h4 class="font-extrabold text-gray-900">NIMHANS</h4>
+                                    <span
+                                        class="px-3 py-1 bg-teal-50 text-teal-700 text-[10px] font-bold rounded-full">DECEMBER</span>
+                                </div>
+                                <p class="text-sm text-gray-600 leading-relaxed">Specialized training in
+                                    neuro-rehabilitation and psychiatric physiotherapy. Hands-on with stroke recovery
+                                    and complex neurological conditions.</p>
+                            </div>
+                        </div>
+
+                        <!-- SPARRC / CURA -->
+                        <div
+                            class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                            <div
+                                class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-teal-600 text-white shadow-xl shadow-teal-600/20 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
+                                <span class="text-xs font-bold">03</span>
+                            </div>
+                            <div
+                                class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-8 rounded-3xl bg-white shadow-sm hover:shadow-md transition border border-teal-50">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h4 class="font-extrabold text-gray-900">SPARRC & Cura</h4>
+                                    <span
+                                        class="px-3 py-1 bg-teal-50 text-teal-700 text-[10px] font-bold rounded-full">JAN
+                                        - FEB</span>
+                                </div>
+                                <p class="text-sm text-gray-600 leading-relaxed">Exposure to sports medicine, fitness
+                                    rehabilitation, and acute surgical recovery. Implementing specialized stretching and
+                                    conditioning protocols.</p>
+                            </div>
+                        </div>
+
+                        <!-- APD -->
+                        <div
+                            class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                            <div
+                                class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-teal-600 text-white shadow-xl shadow-teal-600/20 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
+                                <span class="text-xs font-bold">04</span>
+                            </div>
+                            <div
+                                class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-8 rounded-3xl bg-white shadow-sm hover:shadow-md transition border border-teal-50">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h4 class="font-extrabold text-gray-900">APD Bangalore</h4>
+                                    <span
+                                        class="px-3 py-1 bg-teal-50 text-teal-700 text-[10px] font-bold rounded-full">MARCH</span>
+                                </div>
+                                <p class="text-sm text-gray-600 leading-relaxed">Association of People with Disability.
+                                    Focus on community-based rehabilitation and pediatric clinical physiotherapy.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <section id="education" class="grid lg:grid-cols-3 gap-8 pb-20">
+                <div
+                    class="lg:col-span-2 bg-teal-900 text-white p-12 md:p-16 rounded-[3rem] relative overflow-hidden group">
+                    <div class="relative z-10 space-y-8">
+                        <span class="text-teal-300 font-bold uppercase tracking-widest text-xs">Research Thesis</span>
+                        <h4 class="text-3xl md:text-4xl font-extrabold leading-tight">
+                            Effects of stretching exercise vs. aerobic dance in primary dysmenorrhea among collegiates.
+                        </h4>
+                        <p class="text-teal-100/70 text-lg leading-relaxed max-w-xl">
+                            An investigation into non-pharmacological pain management strategies for women's health.
+                        </p>
+                        <div class="pt-8 flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-teal-800 rounded-2xl flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold">Bachelor of Physiotherapy</p>
+                                <p class="text-xs text-teal-300">Vinayaka Mission's College, Salem</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="absolute -right-20 -bottom-20 w-80 h-80 bg-teal-800/30 rounded-full blur-3xl group-hover:bg-teal-700/40 transition-all duration-500">
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white border border-gray-100 p-10 rounded-[3rem] shadow-sm flex flex-col justify-between">
+                    <div class="space-y-8">
+                        <h4 class="text-xl font-bold">Profile Details</h4>
+                        <div class="space-y-6">
+                            <div class="flex justify-between items-center border-b border-gray-50 pb-3">
+                                <span class="text-sm text-gray-500">Languages</span>
+                                <span class="text-sm font-bold">English, Tamil, Kannada</span>
+                            </div>
+                            <div class="flex justify-between items-center border-b border-gray-50 pb-3">
+                                <span class="text-sm text-gray-500">DOB</span>
+                                <span class="text-sm font-bold">11-10-2003</span>
+                            </div>
+                            <div class="flex justify-between items-center border-b border-gray-50 pb-3">
+                                <span class="text-sm text-gray-500">Phone</span>
+                                <span class="text-sm font-bold">9791708896</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pt-10">
+                        <a href="mailto:subhakharini@gmail.com"
+                            class="w-full inline-flex items-center justify-center space-x-2 bg-teal-50 text-teal-700 font-bold py-4 rounded-2xl hover:bg-teal-100 transition">
+                            <span>SEND EMAIL</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <footer class="bg-white border-t border-gray-100 py-16">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center">
+            <div class="text-center md:text-left mb-8 md:mb-0">
+                <p class="font-extrabold text-2xl text-teal-900">T.S. SUBHAKHARINI</p>
+                <p class="text-sm text-gray-500 mt-1">Dedicated to Clinical Excellence in Patient Recovery</p>
+            </div>
+            <div class="flex space-x-12 text-sm font-bold text-gray-400 uppercase tracking-widest">
+                <a href="tel:9791708896" class="hover:text-teal-700 transition">Phone</a>
+                <a href="mailto:subhakharini@gmail.com" class="hover:text-teal-700 transition">Email</a>
+                <a href="#profile" class="hover:text-teal-700 transition">Top</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const interests = [
+            { title: "Orthopaedics", focus: "Musculoskeletal & Post-Surgical Rehab" },
+            { title: "Cardiopulmonary", focus: "Heart & Lung Disease Management" },
+            { title: "Neurology", focus: "Stroke & Spinal Injury Recovery" },
+            { title: "Intensive Care (ICU)", focus: "Chest Physio & Early Mobilization" },
+            { title: "Women's Health", focus: "Pelvic Health & Dysmenorrhea Care" },
+            { title: "Community Rehab", focus: "Accessibility & Health Promotion" },
+            { title: "Sports Rehab", focus: "Performance & Injury Prevention" }
+        ];
+
+        function renderInterests() {
+            const container = document.getElementById('interestsContainer');
+            interests.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "interest-card bg-white p-5 rounded-2xl border border-gray-100 shadow-sm cursor-default";
+                card.innerHTML = `
+                <div class="flex items-start space-x-3">
+                    <div class="w-2 h-2 rounded-full bg-teal-500 mt-1.5"></div>
+                    <div>
+                        <h5 class="font-bold text-teal-900 text-sm">${item.title}</h5>
+                        <p class="text-[11px] text-gray-500 mt-1 leading-relaxed">${item.focus}</p>
+                    </div>
+                </div>
+            `;
+                container.appendChild(card);
+            });
+        }
+
+        function initChart() {
+            const ctx = document.getElementById('skillsChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['Assessment', 'Manual Therapy', 'Exercise Rx', 'Gait Training', 'Education', 'Critical Care'],
+                    datasets: [{
+                        label: 'Expertise',
+                        data: [95, 88, 92, 85, 90, 80],
+                        fill: true,
+                        backgroundColor: 'rgba(91, 138, 143, 0.1)',
+                        borderColor: 'rgb(91, 138, 143)',
+                        pointBackgroundColor: 'rgb(91, 138, 143)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgb(91, 138, 143)'
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { display: true, color: 'rgba(0,0,0,0.05)' },
+                            suggestedMin: 50,
+                            suggestedMax: 100,
+                            ticks: { display: false }
+                        }
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        function downloadAsImage() {
+            const btn = event.currentTarget;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = "<span>Generating...</span>";
+            btn.disabled = true;
+
+            const captureArea = document.getElementById('resume-capture-area');
+
+            html2canvas(captureArea, {
+                scale: 2,
+                useCORS: true,
+                backgroundColor: "#fdfbf7"
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'TS_Subhakharini_Portfolio.png';
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }).catch(err => {
+                btn.innerHTML = "<span>Error</span>";
+                btn.disabled = false;
+            });
+        }
+
+        async function downloadATS() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            let y = 20;
+
+            // Header Styling for ATS
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(22);
+            doc.text("T.S. SUBHAKHARINI, BPT", 20, y);
+            y += 10;
+
+            doc.setFontSize(10);
+            doc.setFont("helvetica", "normal");
+            doc.setTextColor(100);
+            doc.text("Physiotherapist | subhakharini@gmail.com | +91 9791708896", 20, y);
+            y += 5;
+            doc.text("Address: 4-185/7 Near SRMS dairy, Pallipalayam, Namkkal- 638008", 20, y);
+            y += 15;
+
+            doc.setDrawColor(200);
+            doc.line(20, y, 190, y);
+            y += 10;
+
+            // Sections
+            const addSection = (title, content) => {
+                doc.setFont("helvetica", "bold");
+                doc.setFontSize(14);
+                doc.setTextColor(0);
+                doc.text(title, 20, y);
+                y += 7;
+                doc.setFont("helvetica", "normal");
+                doc.setFontSize(10);
+                doc.setTextColor(60);
+                const splitText = doc.splitTextToSize(content, 170);
+                doc.text(splitText, 20, y);
+                y += (splitText.length * 5) + 10;
+            };
+
+            addSection("PROFESSIONAL SUMMARY", "Dedicated and compassionate Physiotherapist with a strong foundation in assessing, diagnosing, and providing evidence-based treatments. Experienced in managing Orthopaedic, Neurological, and Sports conditions through personalized care plans.");
+
+            addSection("CLINICAL INTERNSHIPS", "• Sagar Hospital (Oct-Nov): Multi-specialty inpatient/outpatient care.\n• NIMHANS (Dec): Specialized neurological and psychiatric rehab.\n• SPARRC & Cura (Jan): Sports medicine and fitness rehab.\n• Cura Hospital (Feb): Acute surgical recovery.\n• APD Bangalore (Mar): Community and pediatric clinical rehab.");
+
+            addSection("EDUCATION", "• Bachelor of Physiotherapy (BPT) - Vinayaka Mission's College of Physiotherapy, Salem\n• 12th Grade - Royal International School\n• 10th Grade (CBSE) - SSM Central Senior Secondary School");
+
+            addSection("SPECIALIZATIONS", "Orthopaedics, Cardiopulmonary Rehabilitation, Neurology, Intensive Care Unit (ICU), Women's Health Care, Community Rehab, and Sports Rehab.");
+
+            addSection("ACADEMIC RESEARCH", "The effects of stretching exercise versus aerobic dance in primary dysmenorrhea among collegiates (Comparing therapeutic outcomes in young adults).");
+
+            doc.save('Subhakharini_ATS_Resume.pdf');
+        }
+
+        window.addEventListener('scroll', () => {
+            let current = "";
+            const sections = document.querySelectorAll("section");
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) current = section.getAttribute("id");
+            });
+
+            document.querySelectorAll(".nav-link").forEach((a) => {
+                a.classList.remove("active");
+                if (a.getAttribute("href").includes(current)) a.classList.add("active");
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderInterests();
+            initChart();
+        });
+    </script>
+
+</body>
+
+</html>
